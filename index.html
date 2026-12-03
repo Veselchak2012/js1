@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JavaScript для початківців: практична робота</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f4f2fb;--panel:#fff;--text:#221f3a;--muted:#6b6788;--border:#e3dff3;--accent:#6d4aff;--accent-t:#fff;--soft:#ece8ff;--ok:#12a150;--bad:#d92d4b;--code:#f6f4ff;--edit:#fff;--con:#1b1830;--shadow:0 2px 12px rgba(40,30,90,.08);color-scheme:light;
+--mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;--sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12102a;--panel:#1c1a38;--text:#ecebff;--muted:#a29fc4;--border:#302d57;--accent:#9c86ff;--accent-t:#140f33;--soft:#2b2658;--ok:#4ade80;--bad:#ff7a90;--code:#15132e;--edit:#151330;--con:#0c0b1e;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12102a;--panel:#1c1a38;--text:#ecebff;--muted:#a29fc4;--border:#302d57;--accent:#9c86ff;--accent-t:#140f33;--soft:#2b2658;--ok:#4ade80;--bad:#ff7a90;--code:#15132e;--edit:#151330;--con:#0c0b1e;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:600 16px/1.55 var(--sans)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+header h1{font-size:20px;font-weight:800;margin:0;flex:1;min-width:200px}
+header small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--border);background:var(--panel);color:var(--text);border-radius:12px;padding:6px 14px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.tabs{display:none;gap:6px;padding:0 12px 10px}
+.tabs button{flex:1}
+.tabs button.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(280px,1fr) 1.2fr 1.1fr;gap:14px;padding:0 14px 14px}
+.panel{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ph{padding:10px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ph span{font-size:14px;color:var(--muted);font-weight:600}
+.pb{padding:4px 16px 16px;overflow:auto;flex:1;min-height:0}
+.chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.chips button{width:36px;height:36px;padding:0;border-radius:10px}
+.chips button.cur{border-color:var(--accent);background:var(--soft)}
+.chips button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pill{display:inline-block;background:var(--soft);color:var(--accent);border-radius:20px;padding:2px 12px;font-size:14px;font-weight:800}
+.task h2{font-size:20px;font-weight:800;margin:8px 0}
+.task p{margin:0 0 10px}
+.nocopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+pre.code{background:var(--code);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin:10px 0;overflow:auto;font:500 14.5px/1.6 var(--mono);white-space:pre}
+.s{color:#d9730d}.k{color:#8b5cf6}.f{color:#0e8f6e}.n{color:#d92d4b}
+:root[data-theme="dark"] .s{color:#ffc470}:root[data-theme="dark"] .k{color:#c4b5fd}:root[data-theme="dark"] .f{color:#5eead4}:root[data-theme="dark"] .n{color:#ff8fa3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s{color:#ffc470}:root:not([data-theme="light"]) .k{color:#c4b5fd}:root:not([data-theme="light"]) .f{color:#5eead4}:root:not([data-theme="light"]) .n{color:#ff8fa3}}
+.tip{color:var(--muted);font-size:15px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#fb{margin-top:12px;font-weight:800}
+#fb.ok{color:var(--ok)}#fb.bad{color:var(--bad)}
+textarea{flex:1;width:100%;border:0;resize:none;background:var(--edit);color:var(--text);padding:6px 16px 16px;font:500 16px/1.6 var(--mono);tab-size:2;white-space:pre}
+.con{flex:1;min-height:0;overflow:auto;margin:0 12px;background:var(--con);border-radius:12px;padding:12px;font:500 15px/1.5 var(--mono);color:#e8e6ff}
+.ln{padding:2px 0;white-space:pre-wrap;word-break:break-word}
+.ln i{color:#7c78a8;font-style:normal;margin-right:8px}
+.empty{color:#8e8ab8;font-family:var(--sans);font-weight:600}
+.err{color:#ff8fa3;padding:2px 0;white-space:pre-wrap}
+.dlg{background:#fff;color:#1f1d33;border-radius:12px;padding:12px 14px;margin:8px 0;font-family:var(--sans);font-weight:600;max-width:340px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.dlg b{display:block;font-size:14px;color:#5b5878;margin-bottom:4px}
+.dlg .fld{border:1.5px solid #6d4aff;border-radius:6px;padding:4px 8px;margin:8px 0;font-family:var(--mono);min-height:30px}
+.dlg .bt{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.dlg .bt u{text-decoration:none;border-radius:16px;padding:2px 14px;font-size:14px;font-weight:800;background:#6d4aff;color:#fff}
+.dlg .bt u.g{background:#ece8ff;color:#6d4aff}
+.ansbox{padding:10px 16px 14px;display:flex;flex-direction:column;gap:4px}
+.ansbox label{font-size:14px;color:var(--muted)}
+.ansbox input{font:500 16px var(--mono);padding:8px 10px;border-radius:10px;border:2px solid var(--border);background:var(--edit);color:var(--text);width:100%}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.show{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(10,8,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+#modal[hidden]{display:none}
+.card{background:var(--panel);border-radius:20px;padding:24px;max-width:400px;width:100%;border:1px solid var(--border)}
+.card h2{margin:0 0 6px;font-weight:800}
+.big{font-size:44px;font-weight:800;line-height:1.1;color:var(--accent)}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.card ul{list-style:none;padding:0;margin:10px 0}
+.card li{padding:3px 0}
+@media (max-width:900px){main{grid-template-columns:1fr}.panel{display:none}.panel.on{display:flex}.tabs{display:flex}}
+</style>
+</head>
+<body>
+<header>
+  <h1>JavaScript для початківців<small>Практична робота · приблизно 30 хвилин</small></h1>
+  <button id="themeBtn" type="button" aria-label="Змінити тему">Світла / темна</button>
+  <button id="resBtn" type="button" class="primary">Результати</button>
+</header>
+<nav class="tabs">
+  <button type="button" data-p="p1" class="on">Завдання</button>
+  <button type="button" data-p="p2">Код</button>
+  <button type="button" data-p="p3">Консоль</button>
+</nav>
+<main>
+  <section class="panel on" id="p1">
+    <div class="ph">Завдання</div>
+    <div class="pb nocopy" id="taskBox">
+      <div class="chips" id="chips"></div>
+      <div class="task" id="task"></div>
+      <div class="row">
+        <button type="button" id="prev">Назад</button>
+        <button type="button" id="chk" class="primary">Перевірити крок</button>
+        <button type="button" id="next">Далі</button>
+      </div>
+      <div id="fb" role="status"></div>
+    </div>
+  </section>
+  <section class="panel" id="p2">
+    <div class="ph">Твій код <span>друкуй сам(а): вставка вимкнена</span></div>
+    <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор коду"></textarea>
+  </section>
+  <section class="panel" id="p3">
+    <div class="ph">Консоль <span>оновлюється сама</span></div>
+    <div class="con" id="con" aria-live="polite"></div>
+    <div class="ansbox">
+      <label for="ans">Відповіді для prompt() через крапку з комою</label>
+      <input id="ans" value="Оля;7" autocomplete="off">
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<div id="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true">
+    <h2>Твої результати</h2>
+    <div class="big" id="score"></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <ul id="list"></ul>
+    <p id="msg" class="tip"></p>
+    <button type="button" id="close" class="primary">Закрити</button>
+  </div>
+</div>
+<script>
+var steps=[
+ {t:"Перший вивід",d:"Команда console.log() друкує текст у консолі. Консоль — це чорне вікно праворуч. Текст пишуть у лапках. Надрукуй у редакторі:",
+  c:"console.log(\"Привіт, світе!\");",tip:"Не забудь дужки, лапки та крапку з комою в кінці.",
+  bad:"Не бачу результату в консолі. Перевір, що є console.log( і текст у лапках."},
+ {t:"Змінна з текстом",d:"Змінна — це підписана коробочка для даних. Додай нижче ще два рядки:",
+  c:"let userName = \"Оля\";\nconsole.log(\"Мене звати \" + userName);",tip:"Знак + склеює текст. Заміни імʼя в лапках на своє.",
+  bad:"Перевір: змінна називається userName, а в console.log вона написана без лапок."},
+ {t:"Змінна з числом",d:"Числа пишуть без лапок, і з ними можна рахувати. Додай:",
+  c:"let age = 12;\nlet nextYear = age + 1;\nconsole.log(\"Через рік мені буде \" + nextYear);",tip:"Заміни 12 на свій вік.",
+  bad:"Перевір: є let age = число, змінна nextYear і її вивід у console.log."},
+ {t:"Рахуємо покупку",d:"Знак * означає множення. Порахуємо вартість покупки:",
+  c:"let price = 15;\nlet count = 4;\nconsole.log(\"Разом: \" + price * count);",tip:"Спробуй змінити числа й подивись, що вийде.",
+  bad:"Перевір: змінні price та count, а в console.log стоїть price * count."},
+ {t:"Вікно alert",d:"alert() показує повідомлення у спливному вікні. У справжньому браузері воно зупиняє сторінку, поки не натиснеш OK. Тут воно зʼявиться в консолі як біле віконце. Додай:",
+  c:"alert(\"Вітаю, \" + userName + \"!\");",tip:"Зміни текст у лапках.",
+  bad:"Не бачу вікна alert. Перевір, що є alert( і дужки закриті."},
+ {t:"Питаємо через prompt",d:"prompt() ставить питання, а відповідь можна зберегти в змінну. Те, що «вводить користувач», пиши в полі під консоллю. Перше слово до крапки з комою піде в перший prompt. Додай:",
+  c:"let answer = prompt(\"Як тебе звати?\");\nconsole.log(\"Привіт, \" + answer + \"!\");",tip:"Зміни відповідь у полі під консоллю й подивись, що змінилось.",
+  bad:"Перевір: let answer = prompt(...) і вивід answer у console.log."},
+ {t:"Число з prompt",d:"Усе, що вводять у prompt, — це текст. Щоб рахувати, перетвори його на число командою Number(). Додай:",
+  c:"let n = Number(prompt(\"Введи число\"));\nconsole.log(\"Подвоєне число: \" + n * 2);",tip:"Друга відповідь у полі (після ;) піде в другий prompt.",
+  bad:"Перевір: Number(prompt(...)) і вивід n * 2 у console.log."}
+];
+var checks=[
+ function(c,r){return /console\.log\(/.test(c)&&r.o.some(function(x){return x.t==="log"})},
+ function(c,r){var m=/let\s+userName\s*=\s*["'`]([^"'`]+)["'`]/.exec(c);return m&&/console\.log\([^)]*userName/.test(c)&&has(r,m[1])},
+ function(c,r){var m=/let\s+age\s*=\s*(\d+)/.exec(c);return m&&/let\s+nextYear/.test(c)&&has(r,String(+m[1]+1))},
+ function(c,r){var p=/let\s+price\s*=\s*(\d+)/.exec(c),n=/let\s+count\s*=\s*(\d+)/.exec(c);return p&&n&&has(r,String(p[1]*n[1]))},
+ function(c,r){return /alert\(/.test(c)&&r.o.some(function(x){return x.t==="alert"})},
+ function(c,r){return /let\s+answer\s*=\s*prompt\(/.test(c)&&has(r,"Привіт, Тарас")},
+ function(c,r){return /Number\(\s*prompt\(/.test(c)&&has(r,"14")}
+];
+var $=function(i){return document.getElementById(i)},ed=$("ed"),cur=0,done=[],rid=0,tok=0;
+function has(r,s){return r.o.some(function(x){return x.t==="log"&&x.text.indexOf(s)>-1})}
+function esc(s){var p=document.createElement("p");p.textContent=s;return p.innerHTML}
+function hl(s){return esc(s).replace(/("[^"\n]*")|\b(let)\b|\b(console\.log|alert|prompt|Number)\b|\b(\d+)\b/g,function(m,a,b,c,d){return a?"<span class=s>"+a+"</span>":b?"<span class=k>"+b+"</span>":c?"<span class=f>"+c+"</span>":"<span class=n>"+d+"</span>"})}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("show")},2200)}
+
+function harness(code,ans,id){
+ return "<script>var __o=[],__a="+JSON.stringify(ans)+";function __f(v){if(typeof v==='string')return v;try{if(typeof v==='object'&&v!==null)return JSON.stringify(v)}catch(e){}return String(v)}console.log=function(){__o.push({t:'log',text:[].map.call(arguments,__f).join(' ')})};window.alert=function(m){__o.push({t:'alert',text:__f(m)})};window.prompt=function(q){var a=__a.length?__a.shift():'';__o.push({t:'prompt',q:__f(q),a:a});return a};var __e=null;window.onerror=function(m,s,l){__e=String(m).replace('Uncaught ','')+(l?' (рядок '+l+')':'');return true};<\/script><script>"+code+"<\/script><script>parent.postMessage({id:"+id+",o:__o,e:__e},'*')<\/script>";
+}
+function run(code,ans){return new Promise(function(res){
+  var id=++rid,f=document.createElement("iframe"),t;
+  f.setAttribute("sandbox","allow-scripts");f.style.display="none";
+  function end(r){clearTimeout(t);window.removeEventListener("message",h);f.remove();res(r)}
+  function h(e){if(e.source===f.contentWindow&&e.data&&e.data.id===id)end({o:e.data.o,e:e.data.e})}
+  window.addEventListener("message",h);
+  t=setTimeout(function(){end({o:[],e:"Програма працює надто довго. Перевір код."})},2500);
+  document.body.appendChild(f);f.srcdoc=harness(code,ans,id);
+})}
+function getAns(){var v=$("ans").value;return v.trim()?v.split(";").map(function(s){return s.trim()}):[]}
+
+function paint(r){
+  var h=r.o.map(function(x){
+    if(x.t==="log")return "<div class=ln><i>&gt;</i>"+esc(x.text)+"</div>";
+    if(x.t==="alert")return "<div class=dlg><b>Ця сторінка каже</b>"+esc(x.text)+"<div class=bt><u>OK</u></div></div>";
+    return "<div class=dlg><b>Ця сторінка питає</b>"+esc(x.q)+"<div class=fld>"+esc(x.a)+"</div><div class=bt><u class=g>Скасувати</u><u>OK</u></div></div>";
+  }).join("");
+  if(r.e)h+="<div class=err>Помилка: "+esc(r.e)+"</div>";
+  if(!h)h="<div class=empty>Тут зʼявиться результат твоєї програми.</div>";
+  $("con").innerHTML=h;
+}
+var deb;
+function live(){var k=++tok;run(ed.value,getAns()).then(function(r){if(k===tok)paint(r)})}
+function later(){clearTimeout(deb);deb=setTimeout(function(){live();try{localStorage.setItem("jsprac2",ed.value)}catch(e){}},500)}
+ed.addEventListener("input",later);$("ans").addEventListener("input",later);
+ed.addEventListener("keydown",function(e){if(e.key==="Tab"){e.preventDefault();ed.setRangeText("  ",ed.selectionStart,ed.selectionEnd,"end");later()}});
+["paste","drop"].forEach(function(n){ed.addEventListener(n,function(e){e.preventDefault();toast("Вставка вимкнена: друкуй код сам(а)")})});
+["copy","cut","contextmenu","selectstart","dragstart"].forEach(function(n){$("taskBox").addEventListener(n,function(e){e.preventDefault()})});
+
+function showStep(){
+  var s=steps[cur];
+  $("task").innerHTML="<span class=pill>Крок "+(cur+1)+" з "+steps.length+"</span><h2>"+esc(s.t)+"</h2><p>"+esc(s.d)+"</p><pre class=code>"+hl(s.c)+"</pre><p class=tip>"+esc(s.tip)+"</p>";
+  $("fb").textContent="";$("fb").className="";
+  $("prev").disabled=cur===0;$("next").disabled=cur===steps.length-1;
+  var ch=$("chips");ch.innerHTML="";
+  steps.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.textContent=i+1;b.setAttribute("aria-label","Крок "+(i+1));
+    b.className=(i===cur?"cur ":"")+(done[i]?"done":"");b.onclick=function(){cur=i;showStep()};ch.appendChild(b)});
+}
+async function evalAll(){
+  var c=ed.value,r=await run(c,["Тарас","7"]);
+  return checks.map(function(f){try{return !!f(c,r)}catch(e){return false}});
+}
+$("chk").onclick=async function(){
+  var i=cur,res=await evalAll();done[i]=res[i];showStep();
+  var fb=$("fb");fb.className=res[i]?"ok":"bad";fb.textContent=res[i]?"Крок виконано! Молодець.":steps[i].bad;
+};
+$("prev").onclick=function(){if(cur>0){cur--;showStep()}};
+$("next").onclick=function(){if(cur<steps.length-1){cur++;showStep()}};
+$("resBtn").onclick=async function(){
+  done=await evalAll();showStep();
+  var n=done.filter(Boolean).length,tot=steps.length;
+  $("score").textContent=n+" з "+tot;$("barfill").style.width=(n/tot*100)+"%";
+  $("list").innerHTML=steps.map(function(s,i){return "<li>"+(done[i]?"✅":"⬜")+" Крок "+(i+1)+": "+esc(s.t)+"</li>"}).join("");
+  $("msg").textContent=n===tot?"Чудово! Усі завдання виконано.":n===0?"Почни з кроку 1: надрукуй свій перший console.log.":"Гарний початок! Заверши решту кроків і натисни «Результати» ще раз.";
+  $("modal").hidden=false;$("close").focus();
+};
+$("close").onclick=function(){$("modal").hidden=true};
+$("modal").onclick=function(e){if(e.target===$("modal"))$("modal").hidden=true};
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===b.dataset.p)});
+}});
+$("themeBtn").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark"};
+try{var sv=localStorage.getItem("jsprac2");if(sv)ed.value=sv}catch(e){}
+showStep();live();
+</script>
+</body>
+</html>
